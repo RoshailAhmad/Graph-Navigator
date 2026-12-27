@@ -277,6 +277,4 @@ Graph-Navigator/
 - Fonts: [Almendra](https://fonts.google.com/specimen/Almendra) and [Alegreya Sans](https://fonts.google.com/specimen/Alegreya+Sans)
 - The voyages are sample data. Nothing here books a real ship.
 
-## 👤 Author
 
-**Roshail Ahmad**, BS Software Engineering, FAST NUCES Islamabad
