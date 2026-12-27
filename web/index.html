@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Graph Navigator</title>
+<meta name="claude:search" content="Graph Navigator is a maritime route planner. Pick two of 40 world ports to see the fastest, cheapest and direct voyages sail across an illustrated sea chart, build a multi-stop route, book a ticket, run a docking queue and filter the shipping network. Watercolour harbour scenes at sunset, animated ships, calm music and sea sounds. Also known as a shipping graph or route finder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d3b43">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230d3b43'/%3E%3Cpath d='M16 5l3 11-3 11-3-11z' fill='%23f4bd5b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-view="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-plan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-build" viewBox="0 0 24 24"><circle cx="5.5" cy="18" r="2.2"/><circle cx="18.5" cy="6" r="2.2"/><path d="M7.7 18H15a3 3 0 000-6H9a3 3 0 010-6h7.3"/></symbol>
+  <symbol id="i-bookings" viewBox="0 0 24 24"><path d="M3 7h18v3.5a1.7 1.7 0 000 3.2V17H3v-3.3a1.7 1.7 0 000-3.2zM14 7v10"/></symbol>
+  <symbol id="i-docks" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v13M8 10.5h8M4 13c.5 4.5 4 7 8 7s7.5-2.5 8-7"/></symbol>
+  <symbol id="i-network" viewBox="0 0 24 24"><path d="M12 5L5 17l14 0zM12 5v7.5M5 17l7-4.5 7 4.5"/><circle cx="12" cy="5" r="1.8"/><circle cx="5" cy="17" r="1.8"/><circle cx="19" cy="17" r="1.8"/></symbol>
+  <symbol id="i-filters" viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8.5h15l-4-4M20 15.5H5l4 4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14.5l6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z"/></symbol>
+  <symbol id="ship" viewBox="0 0 48 40"><path d="M5 26h38l-5 10H11z" fill="#7a4526" stroke="#2b1a12" stroke-width="1.6"/><path d="M8 30h32" stroke="#f4bd5b" stroke-width="1.6"/><path d="M24 26V4M13 26V9M35 26V11" stroke="#2b1a12" stroke-width="1.6"/><path d="M17.5 6q9 1 13 0 2 7 0 16-6-2-13 0 2-8 0-16zM8 11q6 1 9 0 1 5 0 12-4-1-9 0 1-6 0-12zM31.5 13q5 1 8 0 1 5 0 10-4-1-8 0 1-5 0-10z" fill="#fff8e8" stroke="#2b1a12" stroke-width="1.3"/><path d="M24 4l7-2.5L24 .500z" fill="#d4502f"/></symbol>
+</defs></svg>
+
+<div id="scenes" aria-hidden="true"></div>
+
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M20 4l4 16-4 16-4-16z"/><path d="M4 20l16-4 16 4-16 4z"/></svg>Graph Navigator</a>
+  <nav aria-label="Main"></nav>
+  <div class="snd">
+    <button id="sound" aria-pressed="false"><svg><use href="#i-mute"/></svg><span>Sound off</span></button>
+    <button id="mix" aria-expanded="false" aria-controls="mixer" aria-label="Sound levels"><svg><use href="#i-down"/></svg></button>
+    <div id="mixer" hidden>
+      <label for="v-music">Music<input type="range" id="v-music" min="0" max="1" step=".05"></label>
+      <label for="v-sea">Sea<input type="range" id="v-sea" min="0" max="1" step=".05"></label>
+      <label for="v-fx">Effects<input type="range" id="v-fx" min="0" max="1" step=".05"></label>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="view" id="home">
+    <div class="hero">
+      <h1>Every port has a way to the next</h1>
+      <p>Choose two of 40 world ports and watch the fastest and cheapest voyages sail across the chart.</p>
+      <a class="btn big" href="#plan" id="setsail">Set sail</a>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="view" id="plan" hidden>
+    <h1>Plan a voyage</h1>
+    <form class="paper bar" id="planform">
+      <label for="p-from">From<select id="p-from"></select></label>
+      <button type="button" class="icon" id="p-swap" aria-label="Swap ports"><svg><use href="#i-swap"/></svg></button>
+      <label for="p-to">To<select id="p-to"></select></label>
+      <label for="p-date">Leave on or after<input type="date" id="p-date" min="2024-12-01" max="2024-12-28"></label>
+      <p class="fnote" id="p-filters"></p>
+    </form>
+    <div class="split">
+      <div class="mapslot"></div>
+      <div class="paper side"><div class="tools"><h2 id="p-count" aria-live="polite"></h2><div class="seg" id="p-sort" role="group" aria-label="Sort routes"></div><label class="chk" for="p-direct"><input type="checkbox" id="p-direct">Direct only</label></div><div id="p-list"></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="build" hidden>
+    <h1>Build your own route</h1>
+    <div class="split flip">
+      <div class="paper side"><label for="b-date" class="row">Leave on or after<input type="date" id="b-date" min="2024-12-01" max="2024-12-28"></label><ol id="b-stops"></ol><div id="b-sum" aria-live="polite"></div></div>
+      <div class="mapslot"></div>
+    </div>
+  </section>
+
+  <section class="view" id="bookings" hidden>
+    <h1>Bookings</h1>
+    <div id="k-form"></div>
+    <div id="k-list"></div>
+  </section>
+
+  <section class="view" id="docks" hidden>
+    <h1>Harbour docks</h1>
+    <div class="paper bar">
+      <label for="d-port">Port<select id="d-port"></select></label>
+      <div class="step"><span id="d-sl">Berths</span><div><button type="button" class="icon" id="d-less" aria-label="Fewer berths"><svg><use href="#i-minus"/></svg></button><output id="d-slots" aria-labelledby="d-sl"></output><button type="button" class="icon" id="d-more" aria-label="More berths"><svg><use href="#i-plus"/></svg></button></div></div>
+      <button type="button" class="btn" id="d-fill">Dock waiting ships</button>
+    </div>
+    <div class="dockgrid">
+      <div class="paper"><h2>At the quay</h2><ol id="d-berths"></ol></div>
+      <div class="paper"><h2 id="d-qh"></h2><ol id="d-queue"></ol></div>
+      <form class="paper" id="d-form"><h2>Add an arriving ship</h2>
+        <label for="s-name">Ship name<input id="s-name" required maxlength="40" autocomplete="off"></label>
+        <div class="two"><label for="s-date">Arrives<input type="date" id="s-date" required value="2024-12-12"></label><label for="s-time">Time<input type="time" id="s-time" required value="08:00"></label></div>
+        <label for="s-hours">Handling time, hours<input type="number" id="s-hours" min="1" max="96" value="6" required></label>
+        <button class="btn">Join the queue</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="view" id="network" hidden>
+    <h1>The shipping network</h1>
+    <div class="paper bar">
+      <label for="n-carrier">Company<select id="n-carrier"></select></label>
+      <label for="n-cost" class="grow">Most you would pay <b id="n-cval"></b><input type="range" id="n-cost" min="5000" max="50000" step="1000"></label>
+      <label class="chk" for="n-calm"><input type="checkbox" id="n-calm">Calm seas only</label>
+      <p class="fnote" id="n-note"></p>
+    </div>
+    <div class="split">
+      <div class="mapslot"></div>
+      <div class="paper side" id="n-side" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="view" id="filters" hidden>
+    <h1>Your sailing preferences</h1>
+    <p class="lead" id="f-sum" aria-live="polite"></p>
+    <div class="fgrid">
+      <div class="paper wide"><h2>Shipping companies</h2><p>Pick the ones you trust. None picked means any.</p><div class="chips" id="f-carriers"></div></div>
+      <div class="paper"><h2>Storm warnings</h2><p>Voyages to or from these waters are skipped.</p><div class="chips" id="f-storm"></div></div>
+      <div class="paper"><h2>Ports to avoid</h2><label for="f-add" class="sr">Add a port to avoid</label><select id="f-add"></select><div class="chips" id="f-avoid"></div></div>
+      <div class="paper"><h2>Time</h2><label for="f-lay">Shortest layover between ships <b id="f-layv"></b><input type="range" id="f-lay" min="0" max="48" step="1"></label><label for="f-max">Longest single voyage <b id="f-maxv"></b><input type="range" id="f-max" min="2" max="24" step="1"></label></div>
+    </div>
+    <div class="acts"><a class="btn" href="#plan">Plan with these</a><button type="button" class="btn ghost" id="f-reset">Clear all</button></div>
+  </section>
+</main>
+
+<footer><p>150 voyages between 40 ports, December 2024, from the project's Routes.txt. Sample data: nothing here books a real ship.</p><p>Based on <a href="https://github.com/RoshailAhmad/Graph-Navigator">Graph Navigator</a> by Roshail Ahmad. Coastlines from Natural Earth.</p></footer>
+<div id="wipe" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="engine.js"></script>
+<script src="audio.js"></script>
+<script src="scenes.js"></script>
+<script src="chart.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

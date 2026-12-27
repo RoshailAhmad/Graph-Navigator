@@ -2,19 +2,23 @@
 
 # 🚢 Graph Navigator
 
-**A maritime route planner in C++ that models a global shipping network as a graph, finds the fastest, cheapest and multi-stop routes between ports, and draws them on an interactive world map**
+**A maritime route planner. Pick two of 40 world ports and watch the fastest and cheapest voyages sail across an illustrated sea chart.**
 
-![C++](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Web-plain%20JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![C++](https://img.shields.io/badge/Desktop-C%2B%2B20-00599C?logo=cplusplus&logoColor=white)
 ![SFML](https://img.shields.io/badge/SFML-2.5.1-8CC445?logo=sfml&logoColor=white)
-![Visual Studio](https://img.shields.io/badge/Visual%20Studio-project-5C2D91?logo=visualstudio&logoColor=white)
 ![Data Structures](https://img.shields.io/badge/Data%20Structures-built%20from%20scratch-orange)
 
-[Overview](#-overview) •
+[![Graph Navigator in action](docs/preview.webp)](docs/demo.mp4)
+
+**[▶ Watch the full demo with sound](docs/demo.mp4)**
+
 [Features](#-features) •
-[How it works](#-how-it-works) •
+[Screenshots](#-screenshots) •
+[Run it](#-run-the-web-version) •
+[How it works](#%EF%B8%8F-how-it-works) •
 [Data structures](#-data-structures) •
-[Installation](#-installation) •
-[Usage](#-usage)
+[Desktop version](#%EF%B8%8F-desktop-version)
 
 </div>
 
@@ -22,19 +26,16 @@
 
 ## 🌍 Overview
 
-Shipping companies run thousands of voyages between ports every month, each with its own date, departure time, arrival time, price and carrier. Finding the best way to get from one port to another, especially when there's no direct ship, is a graph problem.
+Shipping companies run many voyages between ports, each with its own date, times, price and carrier. Finding the best way from one port to another, especially when no direct ship exists, is a graph problem.
 
-**Graph Navigator** loads **150 real-style voyages between 40 world ports**, operated by **10 shipping companies** (Maersk Line, MSC, COSCO, Evergreen, Hapag-Lloyd and others), and lets you:
+Graph Navigator models **150 voyages between 40 ports**, run by **10 shipping companies**, as a graph and searches it for you. It comes in two versions that share the same data and ideas:
 
-- search direct and connecting routes for a date
-- find the **fastest** or **cheapest** route between two ports
-- build and edit your own **multi-stop route**
-- filter routes by your preferences: carrier, ports to avoid, storm regions and minimum layover time
-- book a voyage and manage ships waiting to dock at a port
-
-Everything is shown in **SFML windows**: a world map with ports and routes, hover details, booking confirmations and a docking queue view.
-
-All the core data structures (linked list, queue, stack and min-heap) are **written from scratch**, without the C++ standard library containers.
+| | Web version | Desktop version |
+|---|---|---|
+| **Where** | [`web`](web) | [`main.cpp`](main.cpp) |
+| **Built with** | HTML, CSS and plain JavaScript | C++20 and SFML |
+| **Runs on** | Any modern browser, phones included | Windows, or Linux with g++ |
+| **Setup** | None | Visual Studio and SFML 2.5.1 |
 
 ---
 
@@ -42,16 +43,62 @@ All the core data structures (linked list, queue, stack and min-heap) are **writ
 
 | | Feature | What it does |
 |---|---|---|
-| 🔎 | **Direct routes** | Lists every direct voyage between two ports on or after a chosen date, and draws them on the map. |
-| 🔀 | **Connecting routes** | Finds every route with stops between two ports, where each next ship leaves after the previous one arrives. |
-| ⏱️ | **Fastest route** | Searches all paths and picks the one with the shortest total travel time, including waiting time between ships. |
-| 💲 | **Cheapest route** | Searches all paths and picks the one with the lowest total cost. |
-| 🧭 | **Multi-leg route builder** | You choose the stops. The program finds the cheapest valid ship for each leg in date order, and you can add, insert or remove stops. |
-| ⚙️ | **Travel preferences** | Only show certain carriers, avoid specific ports, avoid storm-affected regions, and set a minimum layover time between ships. |
-| 🎫 | **Booking** | Book a voyage for a number of passengers, with total cost and a booking reference, shown in a confirmation window. |
-| ⚓ | **Docking queue** | Simulates ships arriving at a port with limited docking slots. Ships wait in a first-come, first-served queue. |
-| 🕸️ | **Subgraph generator** | Shows only part of the network, filtered by **company**, **weather** (storm regions) or **maximum cost**. |
-| 🗺️ | **Interactive map** | Ports are placed on a world map. Hover over a route to see its carrier, date, times and cost. |
+| 🧭 | **Plan a voyage** | Shows direct and connecting routes in one list. Sort by cheapest, fastest or fewest stops. |
+| ⛵ | **Living sea chart** | A ship sails your route along real sea lanes, through Suez, Panama and Malacca. Drag, zoom, and tap ports or lanes for details. |
+| 🪢 | **Build a route** | Choose every stop. It finds the cheapest ships that connect, flags broken legs and can suggest an order that works. |
+| 🎫 | **Bookings** | Book for 1 to 100 passengers and get a ticket with a reference number. |
+| ⚓ | **Harbour docks** | Ships wait in a first-come, first-served queue for a free berth, with estimated waiting times. |
+| 🕸️ | **Network view** | See all 150 voyages at once, then filter by company, price or calm seas. |
+| ⚙️ | **Preferences** | Pick companies, avoid ports or stormy waters, and set layover and voyage limits. Every search respects them. |
+| 🎨 | **Watercolour scenes** | Ten painted backdrops with gulls, glinting water, lamps and sweeping lighthouse beams. |
+| 🎵 | **Calm sound** | Slow harp music, sea swell and soft effects, generated live in the browser. Mute it or set each level. |
+
+The web version also adapts to phones and respects the system's reduced motion setting.
+
+---
+
+## 📸 Screenshots
+
+![Home](docs/screenshots/home.jpg)
+
+| Plan a voyage | Build your own route |
+|---|---|
+| ![Plan a voyage](docs/screenshots/plan.jpg) | ![Build your own route](docs/screenshots/build.jpg) |
+| **Bookings** | **Harbour docks** |
+| ![Bookings](docs/screenshots/bookings.jpg) | ![Harbour docks](docs/screenshots/docks.jpg) |
+| **The shipping network** | **Preferences** |
+| ![The shipping network](docs/screenshots/network.jpg) | ![Preferences](docs/screenshots/preferences.jpg) |
+
+**On a phone**
+
+![Graph Navigator on a phone](docs/screenshots/phone.jpg)
+
+---
+
+## 🌐 Run the web version
+
+There is nothing to install or build. Clone the repository and open `web/index.html` in a browser, or serve it locally:
+
+```bash
+git clone https://github.com/RoshailAhmad/Graph-Navigator.git
+cd Graph-Navigator/web
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>.
+
+**Try this:** plan a voyage from **Jeddah** to **Port Louis**, then switch between *Cheapest* and *Fastest*. The cheapest route costs $28,866 and takes 24 days. The fastest costs $41,731 and takes 18.
+
+<details>
+<summary><b>Put it online with GitHub Pages</b></summary>
+<br>
+
+1. Open the repository's **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Pick the **main** branch and the **/ (root)** folder, then **Save**.
+4. After a minute or two the app is live at `https://<owner>.github.io/Graph-Navigator/web/`.
+
+</details>
 
 ---
 
@@ -122,20 +169,31 @@ Each port has a limited number of docking slots (2 by default). When ships arriv
 
 </details>
 
+<details>
+<summary><b>Where the web and desktop versions differ</b></summary>
+<br>
+
+The web engine follows the same graph and search, but handles time more strictly, so some results differ from the desktop app:
+
+- Every connection must leave after the previous ship arrives, using full dates. The desktop's fastest search compares only times of day, and its cheapest search does not check times.
+- A ship that arrives at an earlier clock time than it left is treated as landing the next day in every search.
+- Preferences apply to every search. In the desktop app they are collected but not yet passed to the graph.
+
+</details>
+
 ---
 
 ## 🧱 Data structures
 
-Implemented from scratch in [`DataStructures.h`](DataStructures.h), as templates:
+Written from scratch in both versions: as templates in [`DataStructures.h`](DataStructures.h), and as classes in [`web/engine.js`](web/engine.js).
 
-| Structure | Used for |
-|---|---|
-| **Linked list** | The graph's ports and each port's voyages, multi-leg route stops, preference lists and search paths |
-| **Queue** | Ships waiting to dock at a port |
-| **Stack** | Last-in, first-out storage |
-| **Min-heap** | Priority queue (smallest value first) |
-
-The graph itself, the route search and all the SFML windows are in [`main.cpp`](main.cpp).
+| Structure | Used for | Desktop | Web |
+|---|---|:---:|:---:|
+| **Graph** | Ports as vertices, voyages as directed edges, stored as an adjacency list | ✅ | ✅ |
+| **Linked list** | Each port's outgoing voyages | ✅ | ✅ |
+| **Queue** | Ships waiting to dock | ✅ | ✅ |
+| **Stack** | Last-in, first-out storage | ✅ | |
+| **Min-heap** | Priority queue, smallest value first | ✅ | |
 
 <details>
 <summary><b>Main classes</b></summary>
@@ -157,7 +215,7 @@ The graph itself, the route search and all the SFML windows are in [`main.cpp`](
 
 ---
 
-## 🚀 Installation
+## 🖥️ Desktop version
 
 **Requirements:** Windows, Visual Studio 2019 or later with the **Desktop development with C++** workload, and **SFML 2.5.1** (Visual C++ 15, 64-bit).
 
@@ -185,24 +243,7 @@ On Linux, install SFML first, for example with `sudo apt install libsfml-dev`.
 
 </details>
 
----
-
-## 🎮 Usage
-
-The main menu has these options:
-
-1. Search direct routes
-2. Search connecting routes
-3. Book a route
-4. Find shortest route (by time)
-5. Find cheapest route (by cost)
-6. Find multi-leg route
-7. Manage docking queue
-8. Generate subgraph (filter)
-
-**Try this:** set a preference first, for example only **MaerskLine** ships with a 2-hour layover, then search connecting routes from **Karachi** to **Oslo**. Only routes that match your preferences are shown, and they're drawn on the map.
-
-**Ports include:** Karachi, Mumbai, Chittagong, Colombo, Dubai, Abu Dhabi, Doha, Jeddah, Singapore, Shanghai, Hong Kong, Busan, Tokyo, Osaka, Sydney, Cape Town, Durban, Istanbul, Rotterdam, Hamburg, London, Oslo, New York, Los Angeles, Vancouver and more. In `Routes.txt` and in the program, names are written without spaces, for example `HongKong` and `NewYork`.
+**Using it:** the main menu offers direct routes, connecting routes, booking, shortest route, cheapest route, multi-leg route, docking queue and subgraph filters. Type port names without spaces, for example `HongKong` and `NewYork`.
 
 ---
 
@@ -210,7 +251,18 @@ The main menu has these options:
 
 ```
 Graph-Navigator/
-├── main.cpp                  # graph, route searches, SFML windows, menus
+├── web/                      # web version
+│   ├── index.html            # page structure
+│   ├── style.css             # look, layout and transitions
+│   ├── engine.js             # graph, linked list, queue and route searches
+│   ├── chart.js              # sea chart, ports, lanes and sailing ship
+│   ├── scenes.js             # painted backdrops, gulls, light and lamps
+│   ├── audio.js              # music and sound effects
+│   ├── app.js                # screens and controls
+│   ├── data.js               # voyages, port positions, sea lanes, coastlines
+│   └── art/                  # background paintings
+├── docs/                     # demo video and screenshots
+├── main.cpp                  # desktop version: graph, searches, SFML windows
 ├── DataStructures.h          # linked list, queue, stack, min-heap
 ├── Routes.txt                # 150 voyages between 40 ports
 ├── arial.ttf                 # font used by the SFML windows
@@ -218,6 +270,12 @@ Graph-Navigator/
 ```
 
 ---
+
+## 🙏 Credits
+
+- Coastlines from [Natural Earth](https://www.naturalearthdata.com/)
+- Fonts: [Almendra](https://fonts.google.com/specimen/Almendra) and [Alegreya Sans](https://fonts.google.com/specimen/Alegreya+Sans)
+- The voyages are sample data. Nothing here books a real ship.
 
 ## 👤 Author
 
